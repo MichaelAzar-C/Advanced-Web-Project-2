@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<h2>Delete Department</h2>
+
+<% if (courseCount > 0) { %>
+  <p class="error">
+    <%= department.name %> still has <%= courseCount %> course(s).
+    Delete or move those courses before deleting the department.
+  </p>
+  <a href="/departments/<%= department._id %>">Back</a>
+<% } else { %>
+  <p>Are you sure you want to delete <strong><%= department.name %></strong>?</p>
+  <form action="/departments/delete/<%= department._id %>" method="POST">
+    <button type="submit" class="danger">Delete</button>
+  </form>
+  <a href="/departments/<%= department._id %>">Cancel</a>
+<% } %>
+
+<%- include('../partials/footer') %>

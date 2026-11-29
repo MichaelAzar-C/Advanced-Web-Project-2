@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | University Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>University Dashboard</h1>
+    <nav>
+      <% if (user) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/departments">Departments</a>
+        <a href="/courses">Courses</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/students">Students</a>
+        <% } else { %>
+          <a href="/students/<%= user.student %>">My Profile</a>
+        <% } %>
+        <span class="user-info"><%= user.email %> (<%= user.role %>)</span>
+        <form action="/logout" method="POST" class="inline">
+          <button type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>
+    <% if (locals.error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>

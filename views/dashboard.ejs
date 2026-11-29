@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<h2>Welcome, <%= user.email %></h2>
+
+<% if (user.role === 'admin') { %>
+  <div class="cards">
+    <a class="card" href="/departments">
+      <span class="count"><%= counts.departments %></span>
+      Departments
+    </a>
+    <a class="card" href="/courses">
+      <span class="count"><%= counts.courses %></span>
+      Courses
+    </a>
+    <a class="card" href="/students">
+      <span class="count"><%= counts.students %></span>
+      Students
+    </a>
+  </div>
+<% } else { %>
+  <h3>My Courses</h3>
+  <% if (!student || student.courses.length === 0) { %>
+    <p>You are not enrolled in any course yet.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr><th>Code</th><th>Title</th><th>Credits</th></tr>
+      </thead>
+      <tbody>
+        <% student.courses.forEach(course => { %>
+          <tr>
+            <td><%= course.code %></td>
+            <td><a href="/courses/<%= course._id %>"><%= course.title %></a></td>
+            <td><%= course.credits %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+<% } %>
+
+<%- include('partials/footer') %>

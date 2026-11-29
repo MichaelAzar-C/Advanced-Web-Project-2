@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+
+<h2>New Department</h2>
+<form action="/departments/new" method="POST">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" value="<%= department.name || '' %>" required>
+
+  <label for="code">Code</label>
+  <input type="text" id="code" name="code" value="<%= department.code || '' %>" maxlength="10" required>
+
+  <label for="building">Building</label>
+  <input type="text" id="building" name="building" value="<%= department.building || '' %>">
+
+  <button type="submit">Create</button>
+</form>
+<a href="/departments">Cancel</a>
+
+<%- include('../partials/footer') %>

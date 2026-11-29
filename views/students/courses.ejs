@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<h2>Courses of <%= student.firstName %> <%= student.lastName %></h2>
+
+<h3>Enrolled</h3>
+<% if (student.courses.length === 0) { %>
+  <p>Not enrolled in any course.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Code</th><th>Title</th><th>Credits</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% student.courses.forEach(course => { %>
+        <tr>
+          <td><%= course.code %></td>
+          <td><%= course.title %></td>
+          <td><%= course.credits %></td>
+          <td>
+            <form action="/students/<%= student._id %>/courses/<%= course._id %>/remove" method="POST" class="inline">
+              <button type="submit" class="danger">Unenroll</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<h3>Enroll in a course</h3>
+<% if (availableCourses.length === 0) { %>
+  <p>No other courses available.</p>
+<% } else { %>
+  <form action="/students/<%= student._id %>/courses" method="POST">
+    <label for="courseId">Course</label>
+    <select id="courseId" name="courseId" required>
+      <% availableCourses.forEach(course => { %>
+        <option value="<%= course._id %>"><%= course.code %> - <%= course.title %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Enroll</button>
+  </form>
+<% } %>
+
+<a href="/students/<%= student._id %>">Back to student</a>
+
+<%- include('../partials/footer') %>

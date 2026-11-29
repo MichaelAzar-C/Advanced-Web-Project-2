@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<h2><%= department.name %></h2>
+<p><strong>Code:</strong> <%= department.code %></p>
+<p><strong>Building:</strong> <%= department.building || '-' %></p>
+
+<% if (user.role === 'admin') { %>
+  <p>
+    <a href="/departments/edit/<%= department._id %>">Edit</a>
+    | <a href="/departments/delete/<%= department._id %>">Delete</a>
+  </p>
+<% } %>
+
+<h3>Courses in this department</h3>
+<% if (courses.length === 0) { %>
+  <p>No courses yet.</p>
+<% } else { %>
+  <ul>
+    <% courses.forEach(course => { %>
+      <li>
+        <a href="/courses/<%= course._id %>"><%= course.code %> - <%= course.title %></a>
+        (<%= course.credits %> credits)
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<a href="/departments">Back to departments</a>
+
+<%- include('../partials/footer') %>

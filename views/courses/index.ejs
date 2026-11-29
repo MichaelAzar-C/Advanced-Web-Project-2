@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<h2>Courses</h2>
+<% if (user.role === 'admin') { %>
+  <a class="button" href="/courses/new">Add Course</a>
+<% } %>
+
+<% if (courses.length === 0) { %>
+  <p>No courses yet.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Code</th><th>Title</th><th>Credits</th><th>Department</th><th>Students</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% courses.forEach(course => { %>
+        <tr>
+          <td><%= course.code %></td>
+          <td><%= course.title %></td>
+          <td><%= course.credits %></td>
+          <td><%= course.department ? course.department.name : '-' %></td>
+          <td><%= course.students.length %></td>
+          <td>
+            <a href="/courses/<%= course._id %>">View</a>
+            <% if (user.role === 'admin') { %>
+              | <a href="/courses/edit/<%= course._id %>">Edit</a>
+              | <a href="/courses/delete/<%= course._id %>">Delete</a>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

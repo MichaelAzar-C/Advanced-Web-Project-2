@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+<h2>Delete Course</h2>
+<p>Are you sure you want to delete <strong><%= course.code %> - <%= course.title %></strong>?</p>
+<% if (course.students.length > 0) { %>
+  <p><%= course.students.length %> student(s) will be unenrolled from this course.</p>
+<% } %>
+
+<form action="/courses/delete/<%= course._id %>" method="POST">
+  <button type="submit" class="danger">Delete</button>
+</form>
+<a href="/courses/<%= course._id %>">Cancel</a>
+
+<%- include('../partials/footer') %>

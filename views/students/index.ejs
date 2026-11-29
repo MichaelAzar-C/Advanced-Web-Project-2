@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<h2>Students</h2>
+<a class="button" href="/students/new">Add Student</a>
+
+<% if (students.length === 0) { %>
+  <p>No students yet.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Year</th><th>Courses</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% students.forEach(student => { %>
+        <tr>
+          <td><%= student.firstName %> <%= student.lastName %></td>
+          <td><%= student.email %></td>
+          <td><%= student.year || '-' %></td>
+          <td><%= student.courses.length %></td>
+          <td>
+            <a href="/students/<%= student._id %>">View</a>
+            | <a href="/students/<%= student._id %>/courses">Courses</a>
+            | <a href="/students/edit/<%= student._id %>">Edit</a>
+            | <a href="/students/delete/<%= student._id %>">Delete</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<h2><%= course.code %> - <%= course.title %></h2>
+<p><strong>Credits:</strong> <%= course.credits %></p>
+<p>
+  <strong>Department:</strong>
+  <% if (course.department) { %>
+    <a href="/departments/<%= course.department._id %>"><%= course.department.name %></a>
+  <% } else { %>
+    -
+  <% } %>
+</p>
+
+<% if (user.role === 'admin') { %>
+  <p>
+    <a href="/courses/edit/<%= course._id %>">Edit</a>
+    | <a href="/courses/delete/<%= course._id %>">Delete</a>
+  </p>
+<% } %>
+
+<h3>Enrolled students (<%= course.students.length %>)</h3>
+<% if (course.students.length === 0) { %>
+  <p>No students enrolled.</p>
+<% } else { %>
+  <ul>
+    <% course.students.forEach(student => { %>
+      <li>
+        <% if (user.role === 'admin') { %>
+          <a href="/students/<%= student._id %>"><%= student.firstName %> <%= student.lastName %></a>
+          (<%= student.email %>)
+        <% } else { %>
+          <%= student.firstName %> <%= student.lastName %>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<a href="/courses">Back to courses</a>
+
+<%- include('../partials/footer') %>

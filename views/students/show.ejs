@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<h2><%= student.firstName %> <%= student.lastName %></h2>
+<p><strong>Email:</strong> <%= student.email %></p>
+<p><strong>Year:</strong> <%= student.year || '-' %></p>
+<p>
+  <strong>Login account:</strong>
+  <%= account ? `${account.email} (${account.role})` : 'No account yet' %>
+</p>
+
+<% if (user.role === 'admin') { %>
+  <p>
+    <a href="/students/<%= student._id %>/courses">Manage courses</a>
+    | <a href="/students/edit/<%= student._id %>">Edit</a>
+    | <a href="/students/delete/<%= student._id %>">Delete</a>
+  </p>
+<% } %>
+
+<h3>Courses (<%= student.courses.length %>)</h3>
+<% if (student.courses.length === 0) { %>
+  <p>Not enrolled in any course.</p>
+<% } else { %>
+  <ul>
+    <% student.courses.forEach(course => { %>
+      <li>
+        <a href="/courses/<%= course._id %>"><%= course.code %> - <%= course.title %></a>
+        (<%= course.credits %> credits)
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<% if (user.role === 'admin') { %>
+  <a href="/students">Back to students</a>
+<% } %>
+
+<%- include('../partials/footer') %>

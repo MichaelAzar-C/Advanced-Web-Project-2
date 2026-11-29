@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<h2>Delete Student</h2>
+<p>Are you sure you want to delete <strong><%= student.firstName %> <%= student.lastName %></strong>?</p>
+<% if (student.courses.length > 0) { %>
+  <p>They will be unenrolled from <%= student.courses.length %> course(s).</p>
+<% } %>
+<% if (account) { %>
+  <p>Their login account (<%= account.email %>) will also be deleted.</p>
+<% } %>
+
+<form action="/students/delete/<%= student._id %>" method="POST">
+  <button type="submit" class="danger">Delete</button>
+</form>
+<a href="/students/<%= student._id %>">Cancel</a>
+
+<%- include('../partials/footer') %>
