@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %> | University Dashboard</title>
+  <title><%= title %> - University Portal</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <header>
-    <h1>University Dashboard</h1>
-    <nav>
-      <% if (user) { %>
+<body class="<%= user ? 'logged-in' : 'guest' %>">
+  <% if (user) { %>
+    <aside class="sidebar">
+      <div class="brand">University Portal</div>
+      <nav>
         <a href="/dashboard">Dashboard</a>
         <a href="/departments">Departments</a>
         <a href="/courses">Courses</a>
@@ -19,17 +19,29 @@
         <% } else { %>
           <a href="/students/<%= user.student %>">My Profile</a>
         <% } %>
-        <span class="user-info"><%= user.email %> (<%= user.role %>)</span>
-        <form action="/logout" method="POST" class="inline">
-          <button type="submit">Logout</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="user-info">
+          <%= user.email %><br>
+          <span class="role"><%= user.role %></span>
+        </p>
+        <form action="/logout" method="POST">
+          <button type="submit" class="logout">Logout</button>
         </form>
-      <% } else { %>
+      </div>
+    </aside>
+  <% } else { %>
+    <div class="guest-top">
+      <span class="brand">University Portal</span>
+      <span>
         <a href="/login">Login</a>
         <a href="/register">Register</a>
+      </span>
+    </div>
+  <% } %>
+
+  <div class="content">
+    <main>
+      <% if (locals.error) { %>
+        <p class="error"><%= error %></p>
       <% } %>
-    </nav>
-  </header>
-  <main>
-    <% if (locals.error) { %>
-      <p class="error"><%= error %></p>
-    <% } %>
